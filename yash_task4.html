@@ -1,0 +1,313 @@
+# Stylish Login Authentication System (HTML + CSS + JavaScript)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stylish Login System</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+
+      /* Background Image */
+      background:url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1974&auto=format&fit=crop') no-repeat center center/cover;
+      position:relative;
+    }
+
+    /* Dark Overlay */
+    body::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.5);
+      z-index:0;
+    }
+
+    .container{
+      align:center;
+      position:relative;
+      z-index:1;
+      width:350px;
+      padding:35px;
+      border-radius:20px;
+
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(12px);
+
+      border:1px solid rgba(255,255,255,0.2);
+
+      box-shadow:0 8px 32px rgba(0,0,0,0.3);
+
+      color:white;
+      animation:fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    h2{
+      text-align:center;
+      margin-bottom:25px;
+      font-size:30px;
+    }
+
+    input{
+      width:100%;
+      padding:14px;
+      margin-top:14px;
+      border:none;
+      outline:none;
+      border-radius:10px;
+      background:rgba(255,255,255,0.2);
+      color:white;
+      font-size:15px;
+    }
+
+    input::placeholder{
+      color:#ddd;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      margin-top:18px;
+      border:none;
+      border-radius:10px;
+      background:linear-gradient(45deg,#00c6ff,#0072ff);
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:scale(1.03);
+      opacity:0.9;
+    }
+
+    p{
+      text-align:center;
+      margin-top:18px;
+      font-size:14px;
+    }
+
+    a{
+      color:#00c6ff;
+      cursor:pointer;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .dashboard{
+      text-align:center;
+    }
+
+    .dashboard h1{
+      font-size:32px;
+    }
+
+    .logout-btn{
+      background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- REGISTER -->
+
+  <div class="container" id="registerBox">
+
+    <h2>Register</h2>
+
+    <input type="text" id="registerUsername" placeholder="Enter Username">
+
+    <input type="password" id="registerPassword" placeholder="Enter Password">
+
+    <button onclick="register()">Register</button>
+
+    <p>
+      Already have an account?
+      <a onclick="showLogin()">Login</a>
+    </p>
+
+  </div>
+
+  <!-- LOGIN -->
+
+  <div class="container hidden" id="loginBox">
+
+    <h2>Login</h2>
+
+    <input type="text" id="loginUsername" placeholder="Enter Username">
+
+    <input type="password" id="loginPassword" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+
+    <p>
+      Don't have an account?
+      <a onclick="showRegister()">Register</a>
+    </p>
+
+  </div>
+
+  <!-- DASHBOARD -->
+
+  <div class="container hidden dashboard" id="dashboard">
+
+    <h1 id="welcomeText"></h1>
+
+    <br>
+
+    <h3>This is a Secure Dashboard</h3>
+
+    <br>
+
+    <button class="logout-btn" onclick="logout()">
+      Logout
+    </button>
+
+  </div>
+
+  <script>
+
+    let users = [];
+
+    // REGISTER
+    function register(){
+
+      let username =
+        document.getElementById("registerUsername").value;
+
+      let password =
+        document.getElementById("registerPassword").value;
+
+      if(username === "" || password === ""){
+        alert("Please fill all fields");
+        return;
+      }
+
+      let existingUser = users.find(
+        user => user.username === username
+      );
+
+      if(existingUser){
+        alert("User already exists");
+        return;
+      }
+
+      users.push({
+        username: username,
+        password: password
+      });
+
+      alert("Registration Successful");
+
+      showLogin();
+    }
+
+    // LOGIN
+    function login(){
+
+      let username =
+        document.getElementById("loginUsername").value;
+
+      let password =
+        document.getElementById("loginPassword").value;
+
+      let validUser = users.find(
+        user =>
+          user.username === username &&
+          user.password === password
+      );
+
+      if(validUser){
+
+        document.getElementById("loginBox")
+          .classList.add("hidden");
+
+        document.getElementById("dashboard")
+          .classList.remove("hidden");
+
+        document.getElementById("welcomeText")
+          .innerText = "Welcome " + username;
+
+      }
+      else{
+        alert("Invalid Username or Password");
+      }
+
+    }
+
+    // LOGOUT
+    function logout(){
+
+      document.getElementById("dashboard")
+        .classList.add("hidden");
+
+      document.getElementById("loginBox")
+        .classList.remove("hidden");
+
+    }
+
+    // SHOW LOGIN
+    function showLogin(){
+
+      document.getElementById("registerBox")
+        .classList.add("hidden");
+
+      document.getElementById("loginBox")
+        .classList.remove("hidden");
+
+    }
+
+    // SHOW REGISTER
+    function showRegister(){
+
+      document.getElementById("loginBox")
+        .classList.add("hidden");
+
+      document.getElementById("registerBox")
+        .classList.remove("hidden");
+
+    }
+
+  </script>
+
+</body>
+</html>
+```
+
+Save this file as `index.html` and open it in your browser.
